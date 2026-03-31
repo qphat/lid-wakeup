@@ -93,7 +93,7 @@ The lid switch path varies by machine. Find yours with:
 find /proc/acpi/button/lid -name state
 ```
 
-Update all scripts if it differs from `/proc/acpi/button/lid/LID/state`.
+Scripts use the wildcard `/proc/acpi/button/lid/*/state` to handle both automatically.
 
 ### ACPI wakeup sources
 

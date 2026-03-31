@@ -52,7 +52,7 @@ apply_flexible() {
 }
 
 lid_is_closed() {
-    [ "$(awk '{print $2}' /proc/acpi/button/lid/LID/state 2>/dev/null)" = "closed" ]
+    [ "$(awk '{print $2}' /proc/acpi/button/lid/*/state 2>/dev/null)" = "closed" ]
 }
 
 case "$1" in

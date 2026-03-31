@@ -8,7 +8,7 @@
 # Accept state from argument (avoids /proc race condition)
 LID_STATE="$1"
 if [ -z "$LID_STATE" ]; then
-    LID_STATE=$(awk '{print $2}' /proc/acpi/button/lid/LID/state)
+    LID_STATE=$(awk '{print $2}' /proc/acpi/button/lid/*/state)
     [ "$LID_STATE" = "closed" ] && LID_STATE="close"
 fi
 

@@ -10,7 +10,7 @@ STATE="$3"
 # Fallback: if acpid doesn't pass state, wait briefly then read /proc
 if [ -z "$STATE" ]; then
     sleep 0.5
-    STATE=$(awk '{print $2}' /proc/acpi/button/lid/LID/state)
+    STATE=$(awk '{print $2}' /proc/acpi/button/lid/*/state)
     [ "$STATE" = "closed" ] && STATE="close"
 fi
 

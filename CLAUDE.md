@@ -25,7 +25,7 @@ Note: acpid may not see lid events on systems where logind grabs them first. The
 
 ## Key Gotchas
 
-- Lid switch path varies by machine: `/proc/acpi/button/lid/LID/state` (not `LID0`)
+- Lid switch path varies by machine (`LID`, `LID0`, etc.) — scripts use wildcard `/proc/acpi/button/lid/*/state`
 - `/proc/acpi/button/lid/*/state` may be empty during systemd-sleep hook execution on some systems
 - Bluetooth (8087:0029) and Fingerprint (27c6:521d) are excluded from all rules
 - USB controllers: XHC0 (pci:0000:04:00.3), XHC1 (pci:0000:04:00.4) — AMD Renoir
