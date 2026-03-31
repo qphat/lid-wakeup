@@ -1,0 +1,9 @@
+# USB power management — keep devices powered through sleep
+# Wakeup is handled dynamically by wakeup-policy.sh
+# → /etc/udev/rules.d/90-usb-power.rules
+
+# Skip Bluetooth (8087:0029) and Fingerprint (27c6:521d)
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="8087", ATTR{idProduct}=="0029", GOTO="skip_power"
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="27c6", ATTR{idProduct}=="521d", GOTO="skip_power"
+ACTION=="add", SUBSYSTEM=="usb", ATTR{power/control}="on"
+LABEL="skip_power"

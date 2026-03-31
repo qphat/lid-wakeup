@@ -1,0 +1,3 @@
+# → /etc/acpi/events/lid-toggle
+event=button/lid.*
+action=/etc/acpi/lid-event-handler.sh %e %s %b
